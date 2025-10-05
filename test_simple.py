@@ -1,29 +1,29 @@
-
-
 from pages.practice_form_page import PracticeFormPage
+from models.user import User
 
 
 def test_simple(open_browser):
+    user = User(
+        first_name='Ivan',
+        last_name='Ivanov',
+        email='ivanov@example.com',
+        phone='1234567890',
+        gender='Male',
+        date_of_birth='07 August,1996',
+        subjects='English',
+        hobbies='Sports',
+        picture='test_file.txt',
+        address='Address1',
+        state='NCR',
+        city='Delhi'
+    )
+
     page = PracticeFormPage()
+
     page.open()
-
-    page.fill_first_name('Ivan')
-    page.fill_last_name('Ivanov')
-    page.fill_email('ivanov@example.com')
-    page.select_gender()
-    page.fill_number('1234567890')
-    page.select_date_of_birth()
-    page.select_subject('English')
-    page.select_hobbies()
-    page.import_file()
-    page.select_adress('Address1')
-    page.select_state('NCR')
-    page.select_city('Delhi')
-
+    page.register(user)
     page.submit()
-    page.should_have_registered()
-
-
+    page.should_have_registered(user)
 
 
 
